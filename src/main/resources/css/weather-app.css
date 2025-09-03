@@ -1,0 +1,259 @@
+.root
+{
+    -fx-font-family: "Calibri Light", sans-serif;
+}
+
+
+/* Hide scrollbars but keep scrolling */
+.scroll-pane .scroll-bar:vertical,
+.scroll-pane .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+/* Also hide corner and viewport backgrounds */
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Base Styles */
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-base: #f0f0f0;
+    -fx-background: #f5f5f5;
+    -fx-text-fill: #333333;
+}
+
+/* Main Container */
+.main-container {
+    -fx-background-color: -fx-background;
+    -fx-padding: 20px;
+    -fx-spacing: 15px;
+}
+
+.icon-button {
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-border-color: #e0e0e0;
+}
+
+/* Search Section */
+.search-field {
+    -fx-background-color: white;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 15px;
+    -fx-font-size: 14px;
+}
+
+.search-button, .theme-button {
+    -fx-background-color: #4285f4;
+    -fx-background-radius: 20px;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.search-button:hover, .theme-button:hover {
+    -fx-background-color: #3367d6;
+}
+
+/* Weather Display */
+.location-label {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.datetime-label {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.current-temp {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.temp-range {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.condition-label {
+    -fx-text-fill: -fx-text-primary;
+}
+
+.feels-like-label {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+/* Details Grid */
+.details-grid {
+    -fx-background-color: transparent;
+}
+
+.detail-item {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: rgba(0, 0, 0, 0.1);
+    -fx-padding: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 0);
+}
+
+.detail-icon {
+    -fx-font-size: 16px;
+}
+
+.detail-label {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.detail-value {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+/* Forecast Sections */
+.forecast-section {
+    -fx-background-color: transparent;
+}
+
+.section-title {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.hourly-container, .daily-container {
+    -fx-background-color: transparent;
+}
+
+/* Hourly Forecast Items */
+.hour-box {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-background-radius: 10px;
+    -fx-padding: 10px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 0);
+}
+
+.hourly-time {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.hourly-temp {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.weather-icon {
+    -fx-text-fill: #4285f4;
+}
+
+/* Daily Forecast Items */
+.daily-day {
+    -fx-text-fill: -fx-text-primary;
+}
+
+.daily-condition {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.daily-temp {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+/* History Section */
+.history-day-box {
+    -fx-background-color: rgba(255, 255, 255, 0.7);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: rgba(0, 0, 0, 0.1);
+    -fx-padding: 10px 15px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 0);
+}
+
+.history-day-label {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.history-date-label {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.history-icon {
+    -fx-text-fill: #4285f4;
+}
+
+.history-condition-label {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.history-temp-max {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-weight: bold;
+}
+
+.history-temp-min {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+.history-detail {
+    -fx-text-fill: -fx-text-secondary;
+}
+
+/* Error Label */
+.error-label {
+    -fx-text-fill: #d32f2f;
+    -fx-wrap-text: true;
+}
+
+/* Dark Theme */
+.dark-theme {
+    -fx-base: #2d2d2d;
+    -fx-background: #1e1e1e;
+    -fx-text-primary: #ffffff;
+    -fx-text-secondary: #b0b0b0;
+    -fx-border: #444444;
+}
+
+.dark-theme .search-field {
+    -fx-background-color: #333333;
+    -fx-text-fill: white;
+    -fx-border-color: #444444;
+}
+
+.dark-theme .detail-item,
+.dark-theme .hour-box,
+.dark-theme .history-day-box {
+    -fx-background-color: rgba(60, 60, 60, 0.7);
+    -fx-border-color: #444444;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    .main-container {
+        -fx-padding: 10px;
+    }
+
+    .current-temp {
+        -fx-font-size: 48px;
+    }
+
+    .details-grid {
+        -fx-hgap: 10px;
+        -fx-vgap: 8px;
+    }
+
+    .detail-item {
+        -fx-padding: 8px;
+    }
+}

@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.weatherapp.weatherapp.controller.WeatherController">
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <content>
+                <VBox fx:id="mainContainer" styleClass="main-container">
+                    <padding>
+                        <Insets bottom="30" left="40" right="40" top="30"/>
+                    </padding>
+
+                    <!-- Header Section -->
+                    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header-container">
+                        <TextField fx:id="cityTextField" promptText="Enter city name..." styleClass="search-field"
+                                   HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="searchButton" styleClass="icon-button" text="🔍">
+                            <font>
+                                <Font name="SF Pro" size="16.0"/>
+                            </font>
+                        </Button>
+                        <Button fx:id="themeToggleButton" styleClass="icon-button" text="🌙">
+                            <font>
+                                <Font name="SF Pro" size="16.0"/>
+                            </font>
+                        </Button>
+                    </HBox>
+
+                    <!-- Error Label -->
+                    <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false"/>
+
+                    <!-- Loading Indicator -->
+                    <ProgressIndicator fx:id="loadingIndicator" visible="false" managed="false"
+                                       styleClass="loading-indicator"/>
+
+                    <!-- Current Weather Card -->
+                    <StackPane styleClass="current-weather-card">
+                        <VBox alignment="CENTER" spacing="5">
+                            <Label fx:id="locationLabel" styleClass="location-label" text="San Francisco, CA"/>
+                            <Label fx:id="dateTimeLabel" styleClass="datetime-label" text="Monday, June 10 3:45 PM"/>
+
+                            <HBox alignment="CENTER" spacing="20">
+                                <VBox alignment="CENTER">
+                                    <Label fx:id="currentTempLabel" styleClass="current-temp" text="72°"/>
+                                    <Label fx:id="tempRangeLabel" styleClass="temp-range" text="H:76° L:64°"/>
+                                </VBox>
+                                <VBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label fx:id="conditionLabel" styleClass="condition-label" text="Sunny"/>
+                                    <Label fx:id="feelsLikeLabel" styleClass="feels-like-label" text="Feels like 74°"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </StackPane>
+
+                    <!-- Weather Metrics Grid -->
+                    <GridPane styleClass="metrics-grid">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints vgrow="ALWAYS" minHeight="100"/>
+                        </rowConstraints>
+
+                        <!-- Humidity -->
+                        <VBox alignment="CENTER" styleClass="metric-tile" GridPane.columnIndex="0">
+                            <Label styleClass="metric-icon" text="💧"/>
+                            <Label styleClass="metric-value" fx:id="humidityLabel" text="65%"/>
+                            <Label styleClass="metric-label" text="HUMIDITY"/>
+                        </VBox>
+
+                        <!-- Wind -->
+                        <VBox alignment="CENTER" styleClass="metric-tile" GridPane.columnIndex="1">
+                            <Label styleClass="metric-icon" text="💨"/>
+                            <Label styleClass="metric-value" fx:id="windSpeedLabel" text="8 mph"/>
+                            <Label styleClass="metric-label" text="WIND"/>
+                        </VBox>
+
+                        <!-- UV Index -->
+                        <VBox alignment="CENTER" styleClass="metric-tile" GridPane.columnIndex="2">
+                            <Label styleClass="metric-icon" text="🔆"/>
+                            <Label styleClass="metric-value" fx:id="uvIndexLabel" text="5"/>
+                            <Label styleClass="metric-label" text="UV INDEX"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Forecast Sections -->
+                    <VBox spacing="25" styleClass="forecast-sections">
+                        <!-- Hourly Forecast -->
+                        <VBox spacing="10">
+                            <Label styleClass="section-title" text="HOURLY FORECAST"/>
+                            <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER"
+                                        styleClass="forecast-scroll">
+                                <content>
+                                    <HBox fx:id="hourlyForecastContainer" spacing="0" styleClass="hourly-forecast"/>
+                                </content>
+                            </ScrollPane>
+                        </VBox>
+
+                        <!-- Daily Forecast -->
+                        <VBox spacing="10">
+                            <Label styleClass="section-title" text="3-DAY FORECAST"/>
+                            <VBox fx:id="dailyForecastContainer" spacing="5" styleClass="daily-forecast"/>
+                        </VBox>
+
+                        <!-- Historical Data -->
+                        <VBox spacing="10">
+                            <Label styleClass="section-title" text="HISTORICAL DATA"/>
+                            <VBox fx:id="historyContainer" spacing="5" styleClass="history-forecast"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
+
+<!--<?import javafx.geometry.Insets?>-->
+<!--<?import javafx.scene.control.Button?>-->
+<!--<?import javafx.scene.control.Label?>-->
+<!--<?import javafx.scene.control.ProgressIndicator?>-->
+<!--<?import javafx.scene.control.ScrollPane?>-->
+<!--<?import javafx.scene.control.TextField?>-->
+<!--<?import javafx.scene.layout.ColumnConstraints?>-->
+<!--<?import javafx.scene.layout.GridPane?>-->
+<!--<?import javafx.scene.layout.HBox?>-->
+<!--<?import javafx.scene.layout.RowConstraints?>-->
+<!--<?import javafx.scene.layout.VBox?>-->
+<!--<?import javafx.scene.text.Font?>-->
+
+<!--<ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="600.0" prefViewportWidth="500.0" vbarPolicy="AS_NEEDED" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.weatherapp.weatherapp.controller.WeatherController">-->
+<!--    <content>-->
+<!--      <HBox alignment="CENTER">-->
+<!--         <children>-->
+<!--              <VBox fx:id="mainContainer" fillWidth="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="10" styleClass="main-container">-->
+<!--                  <padding>-->
+<!--                      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />-->
+<!--                  </padding>-->
+
+<!--                  &lt;!&ndash; Header Section &ndash;&gt;-->
+<!--                  <HBox alignment="CENTER_LEFT" spacing="10">-->
+<!--                      <TextField fx:id="cityTextField" promptText="Search city..." styleClass="search-field" HBox.hgrow="ALWAYS" />-->
+<!--                      <Button fx:id="searchButton" prefHeight="40.0" prefWidth="40.0" styleClass="search-button" text="🔍" />-->
+<!--                      <Button fx:id="themeToggleButton" prefHeight="40.0" prefWidth="40.0" styleClass="theme-button" text="🌙" />-->
+<!--                  </HBox>-->
+
+<!--                  &lt;!&ndash; Error Label (hidden by default) &ndash;&gt;-->
+<!--                  <Label fx:id="errorLabel" managed="false" styleClass="error-label" textFill="red" visible="false" wrapText="true" />-->
+
+<!--                  &lt;!&ndash; Loading Indicator (hidden by default) &ndash;&gt;-->
+<!--                  <HBox alignment="CENTER">-->
+<!--                      <ProgressIndicator fx:id="loadingIndicator" managed="false" maxHeight="30.0" maxWidth="30.0" visible="false" />-->
+<!--                  </HBox>-->
+
+<!--                  &lt;!&ndash; Location and Date &ndash;&gt;-->
+<!--                  <VBox alignment="CENTER" spacing="5">-->
+<!--                      <Label fx:id="locationLabel" styleClass="location-label" text="Dhaka, Bangladesh">-->
+<!--                          <font>-->
+<!--                              <Font name="System Bold" size="18.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                      <Label fx:id="dateTimeLabel" styleClass="datetime-label" text="Today, Oct 18 5:10">-->
+<!--                          <font>-->
+<!--                              <Font size="14.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                  </VBox>-->
+
+<!--                  &lt;!&ndash; Main Weather Display &ndash;&gt;-->
+<!--                  <VBox alignment="CENTER" spacing="10" styleClass="main-weather">-->
+<!--                      <Label fx:id="currentTempLabel" styleClass="current-temp" text="16°C">-->
+<!--                          <font>-->
+<!--                              <Font name="System Bold" size="60.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                      <Label fx:id="tempRangeLabel" styleClass="temp-range" text="↑ 17° ↓ 10°">-->
+<!--                          <font>-->
+<!--                              <Font size="16.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                      <Label fx:id="conditionLabel" styleClass="condition-label" text="Mostly Cloudy">-->
+<!--                          <font>-->
+<!--                              <Font size="16.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                      <Label fx:id="feelsLikeLabel" styleClass="feels-like-label" text="Feels like 17°">-->
+<!--                          <font>-->
+<!--                              <Font size="14.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                  </VBox>-->
+
+<!--                  &lt;!&ndash; Weather Details Grid &ndash;&gt;-->
+<!--                  <GridPane hgap="15.0" styleClass="details-grid" vgap="10.0">-->
+<!--                      <columnConstraints>-->
+<!--                          <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />-->
+<!--                          <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />-->
+<!--                          <ColumnConstraints hgrow="ALWAYS" percentWidth="33.33" />-->
+<!--                      </columnConstraints>-->
+<!--                      <rowConstraints>-->
+<!--                          <RowConstraints vgrow="NEVER" />-->
+<!--                      </rowConstraints>-->
+
+<!--                      &lt;!&ndash; Weather Details in a Row &ndash;&gt;-->
+<!--                      <VBox alignment="CENTER" spacing="3" styleClass="detail-item" GridPane.columnIndex="0" GridPane.rowIndex="0">-->
+<!--                          <Label styleClass="detail-icon" text="💧">-->
+<!--                              <font>-->
+<!--                           <Font size="16.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label styleClass="detail-label" text="Humidity">-->
+<!--                              <font>-->
+<!--                           <Font size="10.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label fx:id="humidityLabel" styleClass="detail-value" text="68%">-->
+<!--                              <font>-->
+<!--                           <Font size="12.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                      </VBox>-->
+
+<!--                      <VBox alignment="CENTER" spacing="3" styleClass="detail-item" GridPane.columnIndex="1" GridPane.rowIndex="0">-->
+<!--                          <Label styleClass="detail-icon" text="💨">-->
+<!--                              <font>-->
+<!--                           <Font size="16.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label styleClass="detail-label" text="Wind">-->
+<!--                              <font>-->
+<!--                           <Font size="10.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label fx:id="windSpeedLabel" styleClass="detail-value" text="14 km/h">-->
+<!--                              <font>-->
+<!--                           <Font size="12.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                      </VBox>-->
+
+<!--                      <VBox alignment="CENTER" spacing="3" styleClass="detail-item" GridPane.columnIndex="2" GridPane.rowIndex="0">-->
+<!--                          <Label styleClass="detail-icon" text="☀">-->
+<!--                              <font>-->
+<!--                           <Font size="16.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label styleClass="detail-label" text="UV Index">-->
+<!--                              <font>-->
+<!--                           <Font size="10.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                          <Label fx:id="uvIndexLabel" styleClass="detail-value" text="UV 2">-->
+<!--                              <font>-->
+<!--                           <Font size="12.0" />-->
+<!--                        </font>-->
+<!--                          </Label>-->
+<!--                      </VBox>-->
+<!--                  </GridPane>-->
+
+<!--                  &lt;!&ndash; Hourly Forecast Section &ndash;&gt;-->
+<!--                  <VBox spacing="8" styleClass="forecast-section">-->
+<!--                      <Label styleClass="section-title" text="Hourly Forecast">-->
+<!--                          <font>-->
+<!--                        <Font name="System Bold" size="16.0" />-->
+<!--                     </font>-->
+<!--                      </Label>-->
+<!--                      &lt;!&ndash; Horizontal scroller &ndash;&gt;-->
+<!--                      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" pannable="true" vbarPolicy="NEVER">-->
+<!--                          <content>-->
+<!--                              <HBox fx:id="hourlyForecastContainer" fillHeight="true" spacing="15" styleClass="hourly-container">-->
+<!--                                  <padding>-->
+<!--                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />-->
+<!--                                  </padding>-->
+<!--                              </HBox>-->
+<!--                          </content>-->
+<!--                      </ScrollPane>-->
+<!--                  </VBox>-->
+
+<!--                  &lt;!&ndash; History Section &ndash;&gt;-->
+<!--                  <VBox spacing="8" styleClass="forecast-section">-->
+<!--                      <Label styleClass="section-title" text="Last 7 Days">-->
+<!--                          <font>-->
+<!--                              <Font name="System Bold" size="16.0" />-->
+<!--                          </font>-->
+<!--                      </Label>-->
+<!--                      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" pannable="true" vbarPolicy="AS_NEEDED">-->
+<!--                          <content>-->
+<!--                              <VBox fx:id="historyContainer" fillWidth="true" spacing="5" styleClass="daily-container">-->
+<!--                                  <padding>-->
+<!--                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />-->
+<!--                                  </padding>-->
+<!--                              </VBox>-->
+<!--                          </content>-->
+<!--                      </ScrollPane>-->
+<!--                  </VBox>-->
+
+<!--                  &lt;!&ndash; Daily Forecast Section &ndash;&gt;-->
+<!--                  <VBox spacing="8" styleClass="forecast-section" VBox.vgrow="ALWAYS">-->
+<!--                      <Label styleClass="section-title" text="Next 3 Days">-->
+<!--                          <font>-->
+<!--                        <Font name="System Bold" size="16.0" />-->
+<!--                     </font>-->
+<!--                      </Label>-->
+<!--                      &lt;!&ndash; Vertical scroller; grows to fill remaining space &ndash;&gt;-->
+<!--                      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" pannable="true" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">-->
+<!--                          <content>-->
+<!--                              <VBox fx:id="dailyForecastContainer" fillWidth="true" spacing="5" styleClass="daily-container">-->
+<!--                                  <padding>-->
+<!--                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />-->
+<!--                                  </padding>-->
+<!--                              </VBox>-->
+<!--                          </content>-->
+<!--                      </ScrollPane>-->
+<!--                  </VBox>-->
+
+<!--              </VBox>-->
+<!--         </children>-->
+<!--      </HBox>-->
+<!--    </content>-->
+<!--</ScrollPane>-->
+
+
